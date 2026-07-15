@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiCrop - Recommendation Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent w-100 position-absolute top-0">
+        <div class="container mt-3">
+            <a class="navbar-brand fw-bold fs-4 gradient-text" href="/">
+                OptiCrop
+            </a>
+            <div class="ms-auto">
+                <a href="/" class="btn btn-outline-light rounded-pill px-3 py-1">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-5 text-center">
+                    
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            <h4 class="alert-heading">Oops!</h4>
+                            <p>{{ prediction }}</p>
+                        </div>
+                    {% else %}
+                        <h2 class="fw-bold mb-4">Recommended Crop</h2>
+                        
+                        <div class="result-badge mb-5">
+                            <h1 class="display-3 fw-bold text-white mb-0">{{ prediction }}</h1>
+                        </div>
+                        
+                        <h4 class="text-start mb-3 border-bottom pb-2">Your Input Parameters</h4>
+                        <div class="row g-3 text-start">
+                            <div class="col-4"><strong>Nitrogen (N):</strong> {{ inputs.N }}</div>
+                            <div class="col-4"><strong>Phosphorous (P):</strong> {{ inputs.P }}</div>
+                            <div class="col-4"><strong>Potassium (K):</strong> {{ inputs.K }}</div>
+                            <div class="col-4"><strong>Temp:</strong> {{ inputs.Temp }}°C</div>
+                            <div class="col-4"><strong>Humidity:</strong> {{ inputs.Hum }}%</div>
+                            <div class="col-4"><strong>pH:</strong> {{ inputs.pH }}</div>
+                            <div class="col-4"><strong>Rainfall:</strong> {{ inputs.Rain }}mm</div>
+                        </div>
+                    {% endif %}
+
+                    <div class="mt-5">
+                        <a href="/recommend" class="btn btn-outline-light btn-lg px-5 return-btn">Try Another Prediction</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

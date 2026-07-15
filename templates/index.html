@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiCrop - Smart Agricultural Optimization</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent w-100 position-absolute top-0">
+        <div class="container mt-3">
+            <a class="navbar-brand fw-bold fs-4 gradient-text" href="/">
+                OptiCrop
+            </a>
+            <div class="ms-auto">
+                <a href="/" class="btn btn-outline-light rounded-pill px-3 py-1">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card p-5">
+                    <div class="text-center mb-4">
+                        <h1 class="fw-bold gradient-text">OptiCrop</h1>
+                        <p class="text-muted">Smart Agricultural Production Optimization Engine</p>
+                    </div>
+                    
+                    <form action="/predict" method="POST" class="needs-validation">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <label for="N" class="form-label">Nitrogen (N)</label>
+                                <input type="number" step="any" class="form-control" id="N" name="N" required 
+                                       placeholder="e.g. 90" 
+                                       {% if bounds %}min="{{ bounds.N.min }}" max="{{ bounds.N.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.N.min | round(2) }}, Max: {{ bounds.N.max | round(2) }}</small>{% endif %}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="P" class="form-label">Phosphorous (P)</label>
+                                <input type="number" step="any" class="form-control" id="P" name="P" required 
+                                       placeholder="e.g. 42"
+                                       {% if bounds %}min="{{ bounds.P.min }}" max="{{ bounds.P.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.P.min | round(2) }}, Max: {{ bounds.P.max | round(2) }}</small>{% endif %}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="K" class="form-label">Potassium (K)</label>
+                                <input type="number" step="any" class="form-control" id="K" name="K" required 
+                                       placeholder="e.g. 43"
+                                       {% if bounds %}min="{{ bounds.K.min }}" max="{{ bounds.K.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.K.min | round(2) }}, Max: {{ bounds.K.max | round(2) }}</small>{% endif %}
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="temperature" class="form-label">Temperature (°C)</label>
+                                <input type="number" step="any" class="form-control" id="temperature" name="temperature" required 
+                                       placeholder="e.g. 20.8"
+                                       {% if bounds %}min="{{ bounds.temperature.min }}" max="{{ bounds.temperature.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.temperature.min | round(2) }}, Max: {{ bounds.temperature.max | round(2) }}</small>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="humidity" class="form-label">Humidity (%)</label>
+                                <input type="number" step="any" class="form-control" id="humidity" name="humidity" required 
+                                       placeholder="e.g. 82.0"
+                                       {% if bounds %}min="{{ bounds.humidity.min }}" max="{{ bounds.humidity.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.humidity.min | round(2) }}, Max: {{ bounds.humidity.max | round(2) }}</small>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="ph" class="form-label">pH Level</label>
+                                <input type="number" step="any" class="form-control" id="ph" name="ph" required 
+                                       placeholder="e.g. 6.5"
+                                       {% if bounds %}min="{{ bounds.ph.min }}" max="{{ bounds.ph.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.ph.min | round(2) }}, Max: {{ bounds.ph.max | round(2) }}</small>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="rainfall" class="form-label">Rainfall (mm)</label>
+                                <input type="number" step="any" class="form-control" id="rainfall" name="rainfall" required 
+                                       placeholder="e.g. 202.9"
+                                       {% if bounds %}min="{{ bounds.rainfall.min }}" max="{{ bounds.rainfall.max }}"{% endif %}>
+                                {% if bounds %}<small class="text-muted">Min: {{ bounds.rainfall.min | round(2) }}, Max: {{ bounds.rainfall.max | round(2) }}</small>{% endif %}
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg predict-btn">Get Recommendation</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
